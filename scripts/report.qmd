@@ -1,0 +1,86 @@
+---
+title: "Stickleback Analysis Report"
+author: "Jocelyn Leal"
+format: html
+jupyter: python3
+---
+
+## Introduction
+
+```{python}
+#| include: false
+import pandas as pd
+stickle = pd.read_csv("../data/Stickle_RNAseq.tsv", sep="\t")
+```
+In this homework we were tasked with wrangling the Stickleback RNA-seq dataset, where `{python} len(stickle)` fish had one of two genotypes and one of two microbiota treatments. The resulting RNA-seq data shows the prominence of 600 genes across 80 fish. 
+
+First, the dataset of `{python} len(stickle)` rows and `{python} len(stickle.columns) - 4` was organized from wide to long format, which makes it easier to analyze data using ggplot or seaborn, which will occur later. After that we were tasked with choosing four genes from the dataset to analyze further. I chose genes: `{python} stickle.columns[174]`, `{python} stickle.columns[210]`, `{python} stickle.columns[503]` and `{python} stickle.columns[587]` due to the interesting distribution of their prominence. 
+`{python} stickle.columns[174]` both as low variance and doesn't appear much in in any of the fish no matter the treatment, which I thought would be interesting to compare to a gene like `{python} stickle.columns[587]` which has an extremely high prominence in every 
+fish and has a good amount of variance.
+Both `{python} stickle.columns[210]` and `{python} stickle.columns[503]` have a higher variance, and the prominence of genes change when a new treatment is involved, which I also thought would be interesting to observe. 
+
+
+**Violin Plot**
+
+```{python}
+#| include: true
+#| echo: false
+#| label: fig-violin
+#| fig-cap: Violin plots of the four chosen genes, with the host genotype being plotted against the count of that gene. Microbiota treatments were shown in different colors; purple as conventional, green as mono. 
+import seaborn as sns
+import matplotlib.pyplot as plt
+stickle = pd.read_csv("../data/Stickle_RNAseq.tsv", sep="\t")
+        
+stickle_long = stickle.melt(
+    id_vars=["Individual", "Genotype", "Microbiota", "Geno&Micro"],
+    var_name="gene", value_name="count")
+
+long4 = stickle_long[stickle_long["gene"].isin(["Gene171", "Gene207", "Gene500", "Gene584"])]
+g = sns.catplot(data=long4, x="Genotype", y="count", hue="Microbiota",
+                col="gene", col_wrap=2, kind="violin", inner="point",
+                palette=["#440154", "#35b779"], sharey=False, height=2.6, aspect=1.2)
+g.set_axis_labels("Host genotype", "Count")
+g.set_titles("{col_name}")
+g.figure.suptitle("Stickleback gut RNA-seq", y=1.02)
+plt.show()
+```
+
+**Mean-Variance Scatter Plot**
+
+```{python}
+#| include: true
+#| echo: false 
+#| label: fig-mean_variance
+#| fig-cap: The mean count of each gene was plotted against the variance of that gene on a log scale. The data was plotted against the PMF shown in @eq-se
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+
+stickle = pd.read_csv("../data/Stickle_RNAseq.tsv", sep="\t")
+
+genes = [c for c in stickle.columns if c.startswith("Gene")]
+mv = pd.DataFrame({"mean": stickle[genes].mean(), "var": stickle[genes].var()})
+ 
+fig, ax = plt.subplots()
+ax.scatter(mv["mean"], mv["var"], s=10, alpha=0.4, color="#31688e")
+lims = np.array([mv["mean"].min() / 2, mv["mean"].max() * 2])
+ax.plot(lims, lims, ls="--", color="black")              # variance = mean
+ax.set(xscale="log", yscale="log",
+       xlabel="Mean count per gene (log)", ylabel="Variance (log)",
+       title="Mean vs Variance for all 600 genes")
+
+plt.show()
+```
+
+The Mean vs Variance of all genes in this data set were plotted against the Poisson probability mass function (PMF)
+to give the probability of observing a gene within a treatment when all genes are independent of each other. This
+function is shown in @eq-se 
+
+$$\Large P(X=k) = \frac{\lambda^k e^{-\lambda}}{k!}$${#eq-se} 
+**Methods**
+
+Analysis was run in python3 
+
+GitHub Repository named Stickleback_Analysis_2026 
+
+URL: https://github.com/Jleal1003/Stickleback_Analysis_2026.git

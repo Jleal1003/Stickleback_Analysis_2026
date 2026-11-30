@@ -1,0 +1,84 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Stickleback Analysis Report\"\n",
+        "author: \"Jocelyn Leal\"\n",
+        "format: html\n",
+        "jupyter: python3\n",
+        "---\n",
+        "\n",
+        "## Introduction"
+      ],
+      "id": "90e9fccd"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| include: false\n",
+        "import pandas as pd\n",
+        "stickle = pd.read_csv(\"../data/Stickle_RNAseq.tsv\", sep=\"\\t\")"
+      ],
+      "id": "f94bbb4e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "In this homework we were tasked with wrangling the Stickleback RNA-seq dataset, where `{python} len(stickle)` fish had one of two genotypes and one of two microbiota treatments. The resulting RNA-seq data shows the prominence of 600 genes across 80 fish. \n",
+        "\n",
+        "First, the datasetof `{python} len(stickle)` rows and `{python} len(stickle.columns) - 4` was organized from wide to long format, which makes it easier to analyze data using ggplot or seaborn, which will occur later. After that we were tasked with choosing four genes from the dataset to analyze further. I chose genes `Gene171`\n",
+        "\n",
+        "The dataset contains `{python} len(stickle)` rows\n",
+        "\n",
+        "We measured `r ncol(stickle) - 3` genes in\n",
+        "`r nrow(stickle)` fish (@fig-gene1)."
+      ],
+      "id": "553e8da9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| label: my-first-chunk-py\n",
+        "\n",
+        "x = 5\n",
+        "print(x**2)"
+      ],
+      "id": "my-first-chunk-py",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "\n",
+        "x = np.linspace(0, 10, 100)\n",
+        "plt.plot(x, np.sin(x))\n",
+        "plt.show()\n",
+        "\n",
+        "##Methods"
+      ],
+      "id": "b15f8cdc"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Users/jocelynleal/Library/Python/3.9/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
