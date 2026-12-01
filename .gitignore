@@ -3,3 +3,4 @@
 
 #ignore common tabular data formats
 *.tsv
+.DS_Store

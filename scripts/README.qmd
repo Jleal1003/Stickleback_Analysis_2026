@@ -36,12 +36,11 @@ the [SRA Toolkit](https://github.com/ncbi/sra-tools)).
 ```
 homework2/
 ├── README.md              <- you are here
-├── LICENSE
 ├── data
-│   ├Stickle_RNAseq.tsv    <- 80 fish x 600 genes, raw counts
+│   ├Stickle_RNAseq.tsv    <- 80 fish x 600 genes, raw coun (gitignored)
 ├── scripts/
-│   ├──analyze_sstickleback.p     <-y.sh grab the data file and analyze it 
-│   └─2_report.qmd           <- rendering of report
+│   ├analyze_stickleback.py     <-grab the data file and analyze it 
+│   --report.qmd           <- rendering of report
 ├── results/
 │   └── figures/
 ```
@@ -56,12 +55,12 @@ and a cluster; most users should start at step 3 with the processed
 counts already in `data/`.
 
 ```bash
-# 1. (optional) download raw data from SRA
-bash scripts/01_download_reads.sh
 
-# 2. analyze the data (convert from wide to long, create summary tables, create violin and mean-variance plots. 
+# 1. analyze the data (convert from wide to long, create summary tables, create violin and mean-variance plots. 
 bash scripts/analyze_stickleback.py
 
+#2. render report 
+bash scripts/report.qmd
 ```
 
 Expected runtime is about 1 minute on a laptop.
