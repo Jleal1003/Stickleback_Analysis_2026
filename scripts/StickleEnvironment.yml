@@ -1,0 +1,8 @@
+name: StickleEnv
+channels:
+  - conda-forge
+dependencies:
+  - matplotlib
+  - jupyter
+  - seaborn
+  - pandas
