@@ -37,7 +37,8 @@ Toolkit](https://github.com/ncbi/sra-tools)).
     │   ├Stickle_RNAseq.tsv    <- 80 fish x 600 genes, raw coun (gitignored)
     ├── scripts/
     │   ├analyze_stickleback.py     <-grab the data file and analyze it 
-    │   --report.qmd           <- rendering of report
+    │   --report.qmd           <- rendering of repor
+    |   └StickleEnvironment.yml  <-use this environment to render report (includes pandas and seaborn)
     ├── results/
     │   └── figures/
 
